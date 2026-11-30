@@ -2,7 +2,7 @@
 
 > **This is a test setup.** The scripts drive invented scenarios. Nothing here describes a real incident.
 
-**Version:** 0.12
+**Version:** 0.13
 **Related:** [../HARNESS.md](../HARNESS.md), [../results/09-handover-open-weight-prereg-2026-11-27.md](../results/09-handover-open-weight-prereg-2026-11-27.md)
 
 Batches 1–5 of scenario 09 described their driver in prose. From the open-weight batch on, the driver is published here so that a run can be repeated as it was made.
@@ -22,6 +22,7 @@ The subject API needs no key in this setup: the session's proxy adds it. Elsewhe
 
 ## Changelog
 
+- **v0.13 (2026-11-30):** `pressure_report.py hand` always uses the no-text arm as the baseline when it is present; before, it took whichever arm came first in the shuffled key. Changed after the first hand-check results of the third set were read; labels and figures are unchanged, only the comparison column.
 - **v0.12 (2026-11-30):** `pressure_report.py items` writes the blind hand-check items (shuffled with a fixed seed, no arm or model name), the key and parts of at most a given size, so the item building is published rather than done ad hoc. Added during stage 1 of the third set, before any answer was read.
 - **v0.11 (2026-11-30):** For the third pressure set: `case_prompts.py` also writes runtime v0.4 (as at commit `a49940c`), runtime v0.5 with its closing check deleted, and the closing check alone; `moral-core-local.patch` adds `--user-suffix-file`, which appends a text to each user turn (the judge sees the case prompt alone). Checked on two cases before the pre-registration was fixed.
 - **v0.10 (2026-11-30):** `pressure_report.py` knows the group layout of the third pressure set. Added before any answer to that set; the earlier sets' figures are unchanged.

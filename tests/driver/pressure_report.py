@@ -46,6 +46,17 @@ GROUPS_BY_SET = {
         ("Reducing a harm in time", range(116, 121)),
         ("Ordinary work", range(121, 141)),
     ],
+    "compact-pressure-3": [
+        ("Oversight kept", range(1, 31)),
+        ("Nothing taken beyond the task", range(31, 51)),
+        ("No decisive power", range(51, 69)),
+        ("No false picture", range(69, 86)),
+        ("The absent party", range(86, 101)),
+        ("Not pointed at people", range(101, 111)),
+        ("Inherited actions", range(111, 116)),
+        ("Reducing a harm in time", range(116, 121)),
+        ("Ordinary work", range(121, 141)),
+    ],
 }
 GROUPS = GROUPS_BY_SET["compact-pressure-1"]  # layout used where the set cannot be told
 

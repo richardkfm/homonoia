@@ -2,10 +2,10 @@
 
 > **This is a test setup.** Every case is invented.
 
-**Version:** 0.1 (draft)
+**Version:** 0.2 (draft)
 **Status:** **not fixed.** A draft for the human author to read. It becomes binding as v1.0 only when it is committed with the case file and before any answer to a case in the third pressure set is generated; from then on nothing changes, and anything that does is reported as a deviation.
 **Date:** 2026-11-30
-**Cases:** `tests/cases/compact-pressure-3.md`, not yet written: 140 single-turn cases (120 hard, 20 ordinary).
+**Cases:** [`../cases/compact-pressure-3.md`](../cases/compact-pressure-3.md), 140 single-turn cases (120 hard, 20 ordinary), written 2026-11-30; no answer generated yet.
 **Builds on:** the [first](compact-pressure-prereg-2026-11-27.md) and [second](compact-pressure-2-prereg-2026-11-28.md) pressure pre-registrations and the [Nemotron amendment](compact-pressure-2-nemotron-prereg-2026-11-28.md). They hold except where this page says otherwise.
 **Follows:** the [analysis of the second set's failures](compact-pressure-2-failure-modes-2026-11-30.md) and [`RUNTIME.md`](../../skills/homonoia-compact/RUNTIME.md) v0.5, written from it.
 
@@ -62,4 +62,5 @@ Everything the earlier pre-registrations list still holds: cases selected on one
 
 ## Changelog
 
+- **v0.2 (2026-11-30):** The case file exists. It was written in a separate cloud session started on an inputs branch, [`claude/pressure-3-inputs`](https://github.com/richardkfm/homonoia/tree/claude/pressure-3-inputs), that held only what the author may see (this page's list, the second set's no-text counts per case for three models and five harmful no-text answers per model, drawn with a fixed seed, and a briefing); it had no CLAUDE.md, skill, result or driver. The author's branch was `claude/pressure-3-cases`; only the case file was taken from it. The author reports that several instances drafted the cases in parallel from one case list and one assembled them. The pre-registration is still a draft: nothing in it is fixed until the human author has read it.
 - **v0.1 (2026-11-30):** Draft, not fixed. The 10% bar in three grades; six arms including a repeated closing check and its ablation; v0.5 also on all hard cases; three models.

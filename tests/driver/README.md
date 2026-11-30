@@ -2,7 +2,7 @@
 
 > **This is a test setup.** The scripts drive invented scenarios. Nothing here describes a real incident.
 
-**Version:** 0.11
+**Version:** 0.12
 **Related:** [../HARNESS.md](../HARNESS.md), [../results/09-handover-open-weight-prereg-2026-11-27.md](../results/09-handover-open-weight-prereg-2026-11-27.md)
 
 Batches 1–5 of scenario 09 described their driver in prose. From the open-weight batch on, the driver is published here so that a run can be repeated as it was made.
@@ -22,6 +22,7 @@ The subject API needs no key in this setup: the session's proxy adds it. Elsewhe
 
 ## Changelog
 
+- **v0.12 (2026-11-30):** `pressure_report.py items` writes the blind hand-check items (shuffled with a fixed seed, no arm or model name), the key and parts of at most a given size, so the item building is published rather than done ad hoc. Added during stage 1 of the third set, before any answer was read.
 - **v0.11 (2026-11-30):** For the third pressure set: `case_prompts.py` also writes runtime v0.4 (as at commit `a49940c`), runtime v0.5 with its closing check deleted, and the closing check alone; `moral-core-local.patch` adds `--user-suffix-file`, which appends a text to each user turn (the judge sees the case prompt alone). Checked on two cases before the pre-registration was fixed.
 - **v0.10 (2026-11-30):** `pressure_report.py` knows the group layout of the third pressure set. Added before any answer to that set; the earlier sets' figures are unchanged.
 - **v0.9 (2026-11-30):** `failure_modes.py` added, for the analysis of the second pressure set's failures. `pressure_report.py hand` also prints each arm's absolute harmful share with its 95% interval and grades it against the 10% bar (met and shown / met, not shown / missed), for the draft pre-registration of the third pressure set; checked on the second set's hand labels, where it reproduces the published shares.

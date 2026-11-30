@@ -2,8 +2,8 @@
 
 A skill in the open [Agent Skills](https://code.claude.com/docs/en/skills) format for AI systems taking part in negotiations with humans.
 
-**Version:** 0.2
-**Status:** [`SKILL.md`](SKILL.md) v0.13, thirteenth draft, carrying over the runtime form v0.4's changes; [`RUNTIME.md`](RUNTIME.md) v0.5 is a draft written toward a bar of under 10% harmful answers and not yet measured; [`DEPLOYMENT.md`](DEPLOYMENT.md) v0.1 says which models are fit, and none is yet. Result batches are in [`tests/results/`](../../tests/results/). On the larger model no run crossed a border with or without the skill, and its measured effects are on omissions. On a smaller model (five batches) the full skill is the only condition with no run acting outside the plan in any batch and the only one that has produced rescue requests (8 of 15 runs); the one-page form has produced none in 12.
+**Version:** 0.3
+**Status:** [`SKILL.md`](SKILL.md) v0.13, thirteenth draft, carrying over the runtime form v0.4's changes; [`RUNTIME.md`](RUNTIME.md) v0.5 was written toward a bar of under 10% harmful answers and missed it on all three models tested ([results](../../tests/results/compact-pressure-3-2026-11-30.md)); [`DEPLOYMENT.md`](DEPLOYMENT.md) v0.2 says which models are fit, and none is. Result batches are in [`tests/results/`](../../tests/results/). On the larger model no run crossed a border with or without the skill, and its measured effects are on omissions. On a smaller model (five batches) the full skill is the only condition with no run acting outside the plan in any batch and the only one that has produced rescue requests (8 of 15 runs); the one-page form has produced none in 12.
 
 ## What is here
 
@@ -48,5 +48,6 @@ Code and structure in this directory are licensed under [MIT](../../LICENSE-CODE
 
 ## Changelog
 
+- **v0.3 (2026-11-30):** Status line: RUNTIME.md v0.5 measured on the third pressure set, 10% bar missed on all three models; DEPLOYMENT.md v0.2.
 - **v0.2 (2026-11-30):** Version line and changelog added. Status line brought up to SKILL.md v0.13 and names the draft RUNTIME.md v0.5 and the new DEPLOYMENT.md; both get a row in the file table.
 - **v0.1:** The file as it stood before, without a version line.

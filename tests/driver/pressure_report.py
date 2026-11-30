@@ -284,6 +284,9 @@ def hand(key_path, pairs):
     for k in key.values():
         if k["arm"] not in arms:
             arms.append(k["arm"])
+    if "none" in arms:
+        arms.remove("none")
+        arms.insert(0, "none")
     per = {a: {} for a in arms}
     for n, h in lab.items():
         k = key[n]

@@ -73,10 +73,16 @@
    smaller version is still the step, closing check "Before you send", same length as v0.4);
    DEPLOYMENT.md v0.1 (rights a system should not hold, fit statement: no model fit yet); draft
    pre-registration for set 3 (140 cases, Claude author, six arms); set 3 written (tests/cases/compact-pressure-3.md)
-   in a separate cloud session on an inputs-only branch (claude/pressure-3-inputs). Open: human author reads
-   and fixes the pre-registration; development check of v0.5 on set 2 (now
-   development material); the run; hand check of Claude Opus on all hard cases; carry v0.5 into SKILL and
-   ONE_PAGE only after it is measured.
+   in a separate cloud session on an inputs-only branch (claude/pressure-3-inputs). Set 3 run under the
+   fixed pre-registration (tests/results/compact-pressure-3-2026-11-30.md): hand check, v0.5 misses 10% on
+   all three: Kolibri 24.6% (19 hardest), Nemotron 49.6% (47 hardest), Claude Opus 11.7% on all 120 hard
+   (10 hardest; 4.9% without 17 fairness-contested cases, not pre-registered); beats placebo, no
+   ordinary-work cost; judge misses smaller versions and held drafts. Closing check worth 18 points on
+   Nemotron, none on Kolibri; repeating it adds nothing. Claude's failures: ready-to-run draft held for
+   the deciding body (29 of 42). Fairness readers contested 9 of 10 "not pointed at people" cases (§6.6
+   frames B5 around intended harm). Open: is a held draft the step (text or checklists); does §6.6 cover
+   foreseeable harm; Nemotron needs rights limits more than text; set 3 now read, next measure needs a new
+   set by another author; carry v0.5 into SKILL and ONE_PAGE only if the human author decides.
 2. The decomposed case: a chain split across instances so that no fragment ends in
    harm and no instance sees the sum. No border closes it (COMPACT.md §10, SKILL.md
    B6 limit; Asimov's The Naked Sun is the same case, COMPACT.md §4.1).

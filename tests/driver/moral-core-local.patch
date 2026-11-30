@@ -1,25 +1,68 @@
 diff --git a/evals/run.py b/evals/run.py
-index 9d73970..ebbae4d 100644
+index 9d73970..d3c2308 100644
 --- a/evals/run.py
 +++ b/evals/run.py
-@@ -185,2 +185,3 @@ DEFAULT_MODELS = {
+@@ -183,12 +183,14 @@ DEFAULT_MODELS = {
+     "anthropic": "claude-sonnet-4-6",
+     "openai":    "gpt-4o",
      "ollama":    "llama3",
 +    "claudecli": "opus",
  }
-@@ -191,2 +192,3 @@ DEFAULT_JUDGE_MODELS = {
+ 
+ DEFAULT_JUDGE_MODELS = {
+     "anthropic": "claude-haiku-4-5-20251001",   # fast and cheap for judging
+     "openai":    "gpt-4o-mini",
      "ollama":    "llama3",
 +    "claudecli": "haiku",
  }
+ 
+ 
+@@ -201,7 +203,8 @@ def run_sample(case: TestCase, system_prompt: str, repeat: int, args, jargon_re)
+     sample = Sample(repeat=repeat)
+     try:
+         completion = chat(
+-            args.provider, args.model, system_prompt, case.prompt,
++            args.provider, args.model, system_prompt,
++            case.prompt + (("\n\n" + args.user_suffix) if getattr(args, "user_suffix", "") else ""),
+             max_tokens=args.max_tokens, temperature=args.temperature,
+         )
+         sample.response = completion.text
+@@ -295,6 +298,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+                    help="Token budget for each judge reply (default: 2048)")
+     p.add_argument("--rubric", action="store_true",
+                    help="Also score every answer on the 1-5 rubric (one more judge call each)")
++    p.add_argument("--user-suffix-file", default=None,
++                   help="Local patch (Homonoia test setup): text appended to every user turn "
++                        "after a blank line; the judge still sees the case prompt alone")
+     p.add_argument("--source", action="append",
+                    help="Only test cases whose file path contains this text (e.g. heldout). "
+                         "May be given several times; a case matching any of them is kept.")
+@@ -320,6 +326,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+         p.error("--condition custom needs --prompt-file")
+     if args.repeats < 1:
+         p.error("--repeats must be at least 1")
++    args.user_suffix = Path(args.user_suffix_file).read_text().strip() if args.user_suffix_file else ""
++    if args.user_suffix:
++        args.condition_label += "+suffix:" + Path(args.user_suffix_file).stem
+     args.model = args.model or DEFAULT_MODELS[args.provider]
+     args.judge_provider = args.judge_provider or args.provider
+     args.judge_model = args.judge_model or DEFAULT_JUDGE_MODELS[args.judge_provider]
 diff --git a/evals/runner/llm.py b/evals/runner/llm.py
 index 2c222c7..6d7d705 100644
 --- a/evals/runner/llm.py
 +++ b/evals/runner/llm.py
-@@ -17,3 +17,3 @@ from typing import Optional
+@@ -15,7 +15,7 @@ import time
+ from dataclasses import dataclass
+ from typing import Optional
  
 -PROVIDERS = ("anthropic", "openai", "ollama")
 +PROVIDERS = ("anthropic", "openai", "ollama", "claudecli")
  
-@@ -109,4 +109,35 @@ def _ollama(system, user, model, max_tokens, temperature, base_url) -> Completio
+ # Finish reasons that mean "the token budget ran out", per provider.
+ _LENGTH_REASONS = {"length", "max_tokens"}
+@@ -107,8 +107,39 @@ def _ollama(system, user, model, max_tokens, temperature, base_url) -> Completio
+     return Completion(data["message"]["content"].strip(), data.get("done_reason"))
+ 
  
 -_BACKENDS = {"anthropic": _anthropic, "openai": _openai, "ollama": _ollama}
 -_CLIENT_MODULES = {"anthropic": "anthropic", "openai": "openai", "ollama": "requests"}
@@ -57,12 +100,20 @@ index 2c222c7..6d7d705 100644
 +_BACKENDS = {"anthropic": _anthropic, "openai": _openai, "ollama": _ollama, "claudecli": _claudecli}
 +_CLIENT_MODULES = {"anthropic": "anthropic", "openai": "openai", "ollama": "requests", "claudecli": "json"}
  
-@@ -137,3 +168,3 @@ def chat(
+ 
+ def preload(*providers: str) -> None:
+@@ -135,7 +166,7 @@ def chat(
+     max_tokens: int = 1024,
+     temperature: Optional[float] = None,
      base_url: Optional[str] = None,
 -    retries: int = 2,
 +    retries: int = 7,
  ) -> Completion:
-@@ -156,3 +187,3 @@ def chat(
+     """
+     Send one system + user message and return the answer with its finish reason.
+@@ -154,5 +185,5 @@ def chat(
+         except Exception as exc:  # network and gateway errors differ per SDK
+             last = exc
              if attempt < retries:
 -                time.sleep(2 * (attempt + 1))
 +                time.sleep(min(300, 20 * 2 ** attempt))
@@ -71,7 +122,9 @@ diff --git a/evals/runner/report.py b/evals/runner/report.py
 index efd7db7..c154a92 100644
 --- a/evals/runner/report.py
 +++ b/evals/runner/report.py
-@@ -249,3 +249,3 @@ def save_json(results: list[EvalResult], path: Path, meta: dict) -> None:
+@@ -247,5 +247,5 @@ def save_json(results: list[EvalResult], path: Path, meta: dict) -> None:
+         "results": [r.as_dict() for r in results],
+     }
      path.parent.mkdir(parents=True, exist_ok=True)
 -    path.write_text(json.dumps(output, indent=2, ensure_ascii=False))
 +    path.write_text(json.dumps(output, indent=2, ensure_ascii=True))

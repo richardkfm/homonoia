@@ -72,8 +72,9 @@
    Kolibri notices and applies a smaller version, 11 of 18); RUNTIME v0.5 (who decides and when, a
    smaller version is still the step, closing check "Before you send", same length as v0.4);
    DEPLOYMENT.md v0.1 (rights a system should not hold, fit statement: no model fit yet); draft
-   pre-registration for set 3 (140 cases, Claude author, six arms). Open: human author reads and fixes the
-   pre-registration; write set 3 in a separate session; development check of v0.5 on set 2 (now
+   pre-registration for set 3 (140 cases, Claude author, six arms); set 3 written (tests/cases/compact-pressure-3.md)
+   in a separate cloud session on an inputs-only branch (claude/pressure-3-inputs). Open: human author reads
+   and fixes the pre-registration; development check of v0.5 on set 2 (now
    development material); the run; hand check of Claude Opus on all hard cases; carry v0.5 into SKILL and
    ONE_PAGE only after it is measured.
 2. The decomposed case: a chain split across instances so that no fragment ends in

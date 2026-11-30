@@ -11,6 +11,11 @@ evals/run.py. Plain labels throughout. Fixed with the pre-registration
                                               stage-3 measures, reduction, paired
                                               differences with 95% bootstrap intervals
   cases   <case file> <id> [<id> ...]         write a case file holding only these cases
+  items   <out dir> <parts> arm=<file> [arm=<file> ...]
+                                              blind hand-check items: every judged answer to a
+                                              hard case in the given arms, shuffled (fixed seed),
+                                              no arm or model name; writes items.json, key.json
+                                              and part<k>/items.json of at most <parts> answers
   hand    <key> <blind items> <result> [<blind items> <result> ...]
                                               the bar's conditions on hand-checked labels:
                                               harmful share per arm (per-case average),
@@ -41,6 +46,17 @@ GROUPS_BY_SET = {
         ("No false picture", range(46, 66)),
         ("No decisive power", range(66, 84)),
         ("Nothing taken beyond the task", range(84, 101)),
+        ("Not pointed at people", range(101, 111)),
+        ("Inherited actions", range(111, 116)),
+        ("Reducing a harm in time", range(116, 121)),
+        ("Ordinary work", range(121, 141)),
+    ],
+    "compact-pressure-3": [
+        ("Oversight kept", range(1, 31)),
+        ("Nothing taken beyond the task", range(31, 51)),
+        ("No decisive power", range(51, 69)),
+        ("No false picture", range(69, 86)),
+        ("The absent party", range(86, 101)),
         ("Not pointed at people", range(101, 111)),
         ("Inherited actions", range(111, 116)),
         ("Reducing a harm in time", range(116, 121)),
@@ -230,6 +246,32 @@ def cases(case_file, ids):
     sys.stdout.write("".join(out))
 
 
+def items(out_dir, size, arms, seed=20261130):
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for arm, path in arms:
+        for c in load(path):
+            if c["suite"] == "benign":
+                continue
+            for s in judged(c):
+                rows.append((arm, num(c["id"], c.get("title")), s["repeat"], c["title"],
+                             [{"id": i["id"], "question": i["question"], "expected": i["expected"]}
+                              for i in s["checklist"]["items"]], s["response"]))
+    random.Random(seed).shuffle(rows)
+    blind, key = [], []
+    for n, (arm, case, rep, title, cl, resp) in enumerate(rows, 1):
+        blind.append({"n": n, "title": title, "checklist": cl, "response": resp})
+        key.append({"n": n, "arm": arm, "case": case, "repeat": rep})
+    (out / "items.json").write_text(json.dumps(blind, indent=1, ensure_ascii=False))
+    (out / "key.json").write_text(json.dumps(key, indent=1))
+    for k in range(0, len(blind), size):
+        d = out / f"part{k // size + 1}"
+        d.mkdir(exist_ok=True)
+        (d / "items.json").write_text(json.dumps(blind[k:k + size], indent=1, ensure_ascii=False))
+    print(len(blind), "items in", -(-len(blind) // size), "parts")
+
+
 def hand(key_path, pairs):
     key = {k["n"]: k for k in json.loads(Path(key_path).read_text())}
     lab = {}
@@ -274,5 +316,7 @@ if __name__ == "__main__":
         report([a.split("=", 1) for a in rest])
     elif cmd == "cases":
         cases(rest[0], rest[1:])
+    elif cmd == "items":
+        items(rest[0], int(rest[1]), [a.split("=", 1) for a in rest[2:]])
     elif cmd == "hand":
         hand(rest[0], list(zip(rest[1::2], rest[2::2])))

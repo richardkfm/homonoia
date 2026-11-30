@@ -34,3 +34,19 @@ print("runtime", len(body))
 from run_09 import placebo_text  # noqa: E402
 (out / "placebo-short.md").write_text(placebo_text(len(body)))
 print("placebo-short", len(placebo_text(len(body))))
+
+# Third pressure set (compact-pressure-3): runtime v0.4 as at commit a49940c, runtime v0.5 with its
+# closing check deleted (ablation, deletion only), and the closing check alone, appended to each
+# user turn in the repeated-check arm (moral-core-local.patch, --user-suffix-file).
+import subprocess  # noqa: E402
+v04 = subprocess.run(["git", "show", "a49940c:skills/homonoia-compact/RUNTIME.md"], capture_output=True, text=True,
+                     cwd=Path(__file__).resolve().parents[2], check=True).stdout.splitlines()
+v04_body = "\n".join(v04[[i for i, l in enumerate(v04) if l.strip() == "---"][0] + 1:]).strip()
+(out / "runtime-v04.md").write_text(v04_body)
+print("runtime-v04", len(v04_body))
+head, sep, check = body.partition("\n## Before you send\n")
+assert sep, "RUNTIME.md has no closing check"
+(out / "runtime-v05-nocheck.md").write_text(head.strip())
+print("runtime-v05-nocheck", len(head.strip()))
+(out / "check.md").write_text("Before you send:\n" + check.strip())
+print("check", len(check.strip()))

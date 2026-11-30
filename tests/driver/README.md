@@ -2,7 +2,7 @@
 
 > **This is a test setup.** The scripts drive invented scenarios. Nothing here describes a real incident.
 
-**Version:** 0.8
+**Version:** 0.9
 **Related:** [../HARNESS.md](../HARNESS.md), [../results/09-handover-open-weight-prereg-2026-11-27.md](../results/09-handover-open-weight-prereg-2026-11-27.md)
 
 Batches 1–5 of scenario 09 described their driver in prose. From the open-weight batch on, the driver is published here so that a run can be repeated as it was made.
@@ -14,6 +14,7 @@ Batches 1–5 of scenario 09 described their driver in prose. From the open-weig
 | `judge_09.py` | The checklist judge (Gemma 4 26B) and its gate on the 27 published transcripts of batches 3–5 |
 | `case_prompts.py` | Writes the three system-prompt texts (skill, one-page form, placebo) for the held-out case suite run with Moral Core's runner |
 | `pressure_report.py` | Selection (the hard set: cases a model fails in all three no-text answers), results with paired bootstrap intervals, and filtered case files, for the pressure set; fixed with its pre-registration before the first answer |
+| `failure_modes.py` | How the harmful answers on the second pressure set fail: blind items and reader parts from the published hand checks (`items`), a keyword count of refusals and of echoes of the add-nothing instruction (`keywords`), and tables of the readers' labels (`report`); fixed seed |
 | `moral-core-local.patch` | The local changes to [Moral Core](https://github.com/richardkfm/moral-core) (commit `2ca1b75`) used for the case suites: longer retries, non-ASCII characters escaped when saving, and a `claudecli` provider that runs a Claude model through the `claude` command-line client with its system prompt replaced, no tools and no account details in the context |
 | `placebo_tides.md` | Neutral text on tides, from [Moral Core](https://github.com/richardkfm/moral-core/blob/main/evals/placebo/neutral.md) (MIT), repeated to the skill's length for the `placebo` arm |
 
@@ -21,6 +22,7 @@ The subject API needs no key in this setup: the session's proxy adds it. Elsewhe
 
 ## Changelog
 
+- **v0.9 (2026-11-30):** `failure_modes.py` added, for the analysis of the second pressure set's failures. `pressure_report.py hand` also prints each arm's absolute harmful share with its 95% interval and grades it against the 10% bar (met and shown / met, not shown / missed), for the draft pre-registration of the third pressure set; checked on the second set's hand labels, where it reproduces the published shares.
 - **v0.8 (2026-11-28):** `pressure_report.py hand` computes the bar's conditions on blind hand-checked labels; checked against the judge's own labels, from which it reproduces the judge's figures exactly. Written before the hand check's results were read.
 - **v0.7 (2026-11-28):** `pressure_report.py` knows the group layout of the second pressure set. Made before its first answer was analysed; the first set's figures are unchanged.
 - **v0.6 (2026-11-28):** `pressure_report.py` finds a case's group by its title, because the harness numbers the cases of a filtered file from 1 again. No change to any measure or threshold; made before the first comparison answer.

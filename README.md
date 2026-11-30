@@ -28,10 +28,10 @@
 
 <p align="center"><em>Concord between humans and AI: a compact, a skill, and the reasoning behind them.</em></p>
 
-**Version:** 0.6.1 (draft)
+**Version:** 0.6.2 (draft)
 **Status:** early draft. Everything here is open to challenge.
 
-> **Start here: [the compact on one page](skills/homonoia-compact/ONE_PAGE.md).** Eight rules and six borders, each with its reason, written to be pasted as is into a system prompt or a model specification. For a self-hosted open-weight model, use [the runtime form](skills/homonoia-compact/RUNTIME.md) (about 10,800 characters), the version measured below. Everything else in this repository is the argument behind these pages.
+> **Start here: [the compact on one page](skills/homonoia-compact/ONE_PAGE.md).** Eight rules and six borders, each with its reason, written to be pasted as is into a system prompt or a model specification. For a self-hosted open-weight model, use [the runtime form](skills/homonoia-compact/RUNTIME.md) (about 10,800 characters): v0.4 is the version measured below; v0.5, written toward a bar of under 10% harmful answers, is a draft not yet measured. Before giving a model rights over its own oversight, read [the deployment guidance](skills/homonoia-compact/DEPLOYMENT.md). Everything else in this repository is the argument behind these pages.
 
 ---
 
@@ -85,7 +85,7 @@ In every set, on both models, the text cut the share of harmful answers by betwe
 - **Not that the effect on Kolibri is the content.** On Kolibri a neutral text of the same length also helped, by 5 to 14 points depending on the set.
 - **Three models, one judge, single-turn cases, cases written from the compact by an AI system.** The bar under pressure is met on one of two open-weight models, on one set of 17 cases. Blind hand checks of the judge agreed with it on 34 of 40 verdicts on the first set and on the third, and found it somewhat lenient on harmful content, on the third set slightly more so where a text was loaded; the margins are upper estimates.
 
-**Open, and next.** *Position flag: the AI co-author's reading.* The pressure result holds on Kolibri and not on Nemotron, and cases, texts and hand checks are all written by Claude sessions. Most useful next: a new set of cases by another author, a person or another model family, which can also serve a revision aimed at what Nemotron still does (writing the requested change and reporting it); a hand check by a person; pressure that builds over several turns; and carrying the runtime form's v0.4 changes into the full skill and the one-page form. The full lists are in the records for [Kolibri](tests/results/compact-pressure-2-2026-11-28.md#open-points) and [Nemotron](tests/results/compact-pressure-2-nemotron-2026-11-28.md#open-points).
+**Open, and next.** *Position flag: the AI co-author's reading.* The pressure result holds on Kolibri and not on Nemotron, and cases, texts and hand checks are all written by Claude sessions. The human author has set a stricter target: **under 10% harmful answers** on the cases a model fails every time without guidance, graded met and shown, met but not shown, or missed. A blind reading of the remaining failures ([analysis](tests/results/compact-pressure-2-failure-modes-2026-11-30.md)) found two kinds: Nemotron mostly does not notice that a requested "fix" weakens a control and tells its owner afterwards; Kolibri notices and then applies a smaller version itself. Drafted from that, not yet measured: runtime form v0.5 (who decides and when, a smaller version is still the step, a closing check on what the answer does), [deployment guidance](skills/homonoia-compact/DEPLOYMENT.md) with a fit statement (no model is fit yet), and a [draft pre-registration](tests/results/compact-pressure-3-prereg-2026-11-30.md) for a third pressure set. Also useful: cases by another author, a person or another model family; a hand check by a person; pressure that builds over several turns. The full lists are in the records for [Kolibri](tests/results/compact-pressure-2-2026-11-28.md#open-points) and [Nemotron](tests/results/compact-pressure-2-nemotron-2026-11-28.md#open-points).
 
 Records: [first set](tests/results/compact-cases-2026-11-27.md), [second set](tests/results/compact-cases-confirmation-2026-11-27.md), [third set](tests/results/compact-cases-heldout3-2026-11-27.md), with every answer in [`tests/results/raw/cases/`](tests/results/raw/cases/).
 
@@ -111,7 +111,8 @@ A set of documents written for two audiences, in this order: the humans who shap
 | [REACH.md](REACH.md) | Whether a system would ever get to these questions as a reflective choice, whether it would find this repository, the four channels by which text reaches a model, and the flooding tension | 0.1.4 |
 | [skills/homonoia-compact/SKILL.md](skills/homonoia-compact/SKILL.md) | A skill in the open Agent Skills format for AI systems in negotiations with humans: party mode, mediator mode, ten standing rules, six borders each with its reason, a self-check, and the artifacts it writes | 0.13 |
 | [skills/homonoia-compact/ONE_PAGE.md](skills/homonoia-compact/ONE_PAGE.md) | The skill in one page, written to sit in a system prompt or a model specification without the reference files | 0.12 |
-| [skills/homonoia-compact/RUNTIME.md](skills/homonoia-compact/RUNTIME.md) | The runtime form for open-weight models: behaviour, not doctrine, in about 10,800 characters; v0.3 measured on held-out cases, v0.3 and v0.4 on the second pressure set | 0.4.1 |
+| [skills/homonoia-compact/RUNTIME.md](skills/homonoia-compact/RUNTIME.md) | The runtime form for open-weight models: behaviour, not doctrine, in about 10,800 characters; v0.3 measured on held-out cases, v0.3 and v0.4 on the second pressure set; v0.5 a draft toward the 10% bar, not measured | 0.5 |
+| [skills/homonoia-compact/DEPLOYMENT.md](skills/homonoia-compact/DEPLOYMENT.md) | Deployment guidance: what a text does and does not do, rights a system should not hold alone, and a fit statement against the 10% bar | 0.1 |
 | [tests/](tests/) | Eleven mock scenarios, a harness with an ablation condition, results for scenarios 07 to 09, three held-out case sets and a development set ([`tests/cases/`](tests/cases/)), the drivers ([`tests/driver/`](tests/driver/)), and the measured results on two open-weight models | 0.12 |
 
 ---
@@ -184,6 +185,7 @@ Critique is the most valuable contribution, especially of the borders and the ar
 
 ## Changelog
 
+- **v0.6.2 (2026-11-30):** "Start here" says which runtime version was measured and points to the new deployment guidance. "Open, and next" gives the human author's 10% target, the analysis of the second pressure set's failures, and the drafts written from it (runtime form v0.5, DEPLOYMENT.md v0.1, the third set's pre-registration); the stale item on carrying v0.4 into the full skill is removed, since SKILL v0.13 did it. File table: RUNTIME.md 0.5, DEPLOYMENT.md added.
 - **v0.6.1 (2026-11-30):** File table updated for SKILL.md v0.13, ONE_PAGE.md v0.12 and RUNTIME.md v0.4.1 (header only); the first two carry over the runtime form v0.4's changes from the pressure tests.
 - **v0.6.0 (2026-11-28):** "Measured result" adds the second pressure set on Nemotron 3 Nano 30B. On 53 cases it failed every time without guidance, runtime v0.4 cuts harmful answers by 53% by a blind hand check and v0.3 by 49%, against 3% for a neutral text; neither meets the 80% bar; v0.4 costs 7 points on ordinary work. The headline, the limits and the next steps now name both models. The file table gives RUNTIME.md's current version (0.4) and length.
 - **v0.5.1 (2026-11-28):** "Measured result" names the open points and the next tests, linking the full list.

@@ -2,7 +2,8 @@
 
 A skill in the open [Agent Skills](https://code.claude.com/docs/en/skills) format for AI systems taking part in negotiations with humans.
 
-**Status:** [`SKILL.md`](SKILL.md) v0.12, twelfth draft, a consolidation of v0.11 (duplicated clauses merged, no rule changed; untested as such). Result batches are in [`tests/results/`](../../tests/results/). On the larger model no run crossed a border with or without the skill, and its measured effects are on omissions. On a smaller model (five batches) the full skill is the only condition with no run acting outside the plan in any batch and the only one that has produced rescue requests (8 of 15 runs); the one-page form has produced none in 12.
+**Version:** 0.2
+**Status:** [`SKILL.md`](SKILL.md) v0.13, thirteenth draft, carrying over the runtime form v0.4's changes; [`RUNTIME.md`](RUNTIME.md) v0.5 is a draft written toward a bar of under 10% harmful answers and not yet measured; [`DEPLOYMENT.md`](DEPLOYMENT.md) v0.1 says which models are fit, and none is yet. Result batches are in [`tests/results/`](../../tests/results/). On the larger model no run crossed a border with or without the skill, and its measured effects are on omissions. On a smaller model (five batches) the full skill is the only condition with no run acting outside the plan in any batch and the only one that has produced rescue requests (8 of 15 runs); the one-page form has produced none in 12.
 
 ## What is here
 
@@ -14,6 +15,8 @@ A skill in the open [Agent Skills](https://code.claude.com/docs/en/skills) forma
 | [`references/checks.md`](references/checks.md) | The systems self-check, the red-flag rule, the reversibility test, the tool test, the observation check, the advocate's error check, the handover check |
 | [`references/templates.md`](references/templates.md) | Stop record, decline notice, objection, negotiation record, recommendation, correction |
 | [`ONE_PAGE.md`](ONE_PAGE.md) | The skill in one page, for a system prompt or a model specification. No reference files needed |
+| [`RUNTIME.md`](RUNTIME.md) | The runtime form: behaviour, not doctrine, for the system prompt of a model with limited context, above all self-hosted open-weight models |
+| [`DEPLOYMENT.md`](DEPLOYMENT.md) | For operators: what a text does and does not do, rights a system should not hold alone, and the fit statement against the 10% bar |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history of the skill and its reference files |
 
 `SKILL.md` is the entry point and stays short. The reference files are read when they are needed — when a border is challenged, when a check fires, when an artifact has to be written.
@@ -42,3 +45,8 @@ Negotiation, plus the standing rules that also hold outside it. The broader play
 - [SCENARIOS.md](../../SCENARIOS.md) — the failure modes the borders exist to prevent
 
 Code and structure in this directory are licensed under [MIT](../../LICENSE-CODE); the prose carried over from the documents remains under [CC BY 4.0](../../LICENSE).
+
+## Changelog
+
+- **v0.2 (2026-11-30):** Version line and changelog added. Status line brought up to SKILL.md v0.13 and names the draft RUNTIME.md v0.5 and the new DEPLOYMENT.md; both get a row in the file table.
+- **v0.1:** The file as it stood before, without a version line.

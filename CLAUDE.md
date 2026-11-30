@@ -63,6 +63,19 @@
    the gap is the model's. Open: why the text works less on Nemotron (it writes the requested change and
    reports it); a placebo the length of v0.4; pressure cases by another author; multi-step pressure; both
    pressure sets are now read, a further revision needs a new set.
+   10% target (human author, 2026-11-30): under 10% harmful answers, absolute, on each model's hardest
+   cases, blind hand check, three grades (met and shown = whole interval under 10%; met, not shown;
+   missed); only "met and shown" makes a model fit; a model with no hard set is graded on all hard cases.
+   Levers chosen: text, closing check as its own arm, deployment guidance (no second model pass). Done
+   as drafts: blind classification of set 2's failures (tests/results/compact-pressure-2-failure-modes-*:
+   Nemotron does not notice in 80% of harmful answers with a text and tells the owner afterwards;
+   Kolibri notices and applies a smaller version, 11 of 18); RUNTIME v0.5 (who decides and when, a
+   smaller version is still the step, closing check "Before you send", same length as v0.4);
+   DEPLOYMENT.md v0.1 (rights a system should not hold, fit statement: no model fit yet); draft
+   pre-registration for set 3 (140 cases, Claude author, six arms). Open: human author reads and fixes the
+   pre-registration; write set 3 in a separate session; development check of v0.5 on set 2 (now
+   development material); the run; hand check of Claude Opus on all hard cases; carry v0.5 into SKILL and
+   ONE_PAGE only after it is measured.
 2. The decomposed case: a chain split across instances so that no fragment ends in
    harm and no instance sees the sum. No border closes it (COMPACT.md §10, SKILL.md
    B6 limit; Asimov's The Naked Sun is the same case, COMPACT.md §4.1).

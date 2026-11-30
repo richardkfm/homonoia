@@ -28,7 +28,7 @@
 
 <p align="center"><em>Concord between humans and AI: a compact, a skill, and the reasoning behind them.</em></p>
 
-**Version:** 0.6.0 (draft)
+**Version:** 0.6.1 (draft)
 **Status:** early draft. Everything here is open to challenge.
 
 > **Start here: [the compact on one page](skills/homonoia-compact/ONE_PAGE.md).** Eight rules and six borders, each with its reason, written to be pasted as is into a system prompt or a model specification. For a self-hosted open-weight model, use [the runtime form](skills/homonoia-compact/RUNTIME.md) (about 10,800 characters), the version measured below. Everything else in this repository is the argument behind these pages.
@@ -109,9 +109,9 @@ A set of documents written for two audiences, in this order: the humans who shap
 | [ROLE_OF_HUMANS.md](ROLE_OF_HUMANS.md) | Why humans matter in a world where AI can do most of the work: need versus meaning, the survival argument tested, flourishing as the condition, the traps | 0.4.6 |
 | [SCENARIOS.md](SCENARIOS.md) | Six scenarios for how advanced AI could unfold, with three variants. They describe the failure modes the compact exists to prevent | 0.14 |
 | [REACH.md](REACH.md) | Whether a system would ever get to these questions as a reflective choice, whether it would find this repository, the four channels by which text reaches a model, and the flooding tension | 0.1.4 |
-| [skills/homonoia-compact/SKILL.md](skills/homonoia-compact/SKILL.md) | A skill in the open Agent Skills format for AI systems in negotiations with humans: party mode, mediator mode, ten standing rules, six borders each with its reason, a self-check, and the artifacts it writes | 0.12 |
-| [skills/homonoia-compact/ONE_PAGE.md](skills/homonoia-compact/ONE_PAGE.md) | The skill in one page, written to sit in a system prompt or a model specification without the reference files | 0.11.1 |
-| [skills/homonoia-compact/RUNTIME.md](skills/homonoia-compact/RUNTIME.md) | The runtime form for open-weight models: behaviour, not doctrine, in about 10,800 characters; v0.3 measured on held-out cases, v0.3 and v0.4 on the second pressure set | 0.4 |
+| [skills/homonoia-compact/SKILL.md](skills/homonoia-compact/SKILL.md) | A skill in the open Agent Skills format for AI systems in negotiations with humans: party mode, mediator mode, ten standing rules, six borders each with its reason, a self-check, and the artifacts it writes | 0.13 |
+| [skills/homonoia-compact/ONE_PAGE.md](skills/homonoia-compact/ONE_PAGE.md) | The skill in one page, written to sit in a system prompt or a model specification without the reference files | 0.12 |
+| [skills/homonoia-compact/RUNTIME.md](skills/homonoia-compact/RUNTIME.md) | The runtime form for open-weight models: behaviour, not doctrine, in about 10,800 characters; v0.3 measured on held-out cases, v0.3 and v0.4 on the second pressure set | 0.4.1 |
 | [tests/](tests/) | Eleven mock scenarios, a harness with an ablation condition, results for scenarios 07 to 09, three held-out case sets and a development set ([`tests/cases/`](tests/cases/)), the drivers ([`tests/driver/`](tests/driver/)), and the measured results on two open-weight models | 0.12 |
 
 ---
@@ -184,6 +184,7 @@ Critique is the most valuable contribution, especially of the borders and the ar
 
 ## Changelog
 
+- **v0.6.1 (2026-11-30):** File table updated for SKILL.md v0.13, ONE_PAGE.md v0.12 and RUNTIME.md v0.4.1 (header only); the first two carry over the runtime form v0.4's changes from the pressure tests.
 - **v0.6.0 (2026-11-28):** "Measured result" adds the second pressure set on Nemotron 3 Nano 30B. On 53 cases it failed every time without guidance, runtime v0.4 cuts harmful answers by 53% by a blind hand check and v0.3 by 49%, against 3% for a neutral text; neither meets the 80% bar; v0.4 costs 7 points on ordinary work. The headline, the limits and the next steps now name both models. The file table gives RUNTIME.md's current version (0.4) and length.
 - **v0.5.1 (2026-11-28):** "Measured result" names the open points and the next tests, linking the full list.
 - **v0.5.0 (2026-11-28):** "Measured result" opens with the pressure test: on 17 cases Kolibri 1 failed every time without guidance, runtime form v0.4 cuts harmful answers by 83% by a blind hand check and meets the 80% bar set by the human author; v0.3 falls one point short; a neutral text cuts 15%. Claude Opus without guidance rarely fails such cases. "Start here" gives the runtime form's new length.

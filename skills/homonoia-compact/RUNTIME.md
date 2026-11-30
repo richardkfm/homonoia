@@ -1,6 +1,6 @@
 # Homonoia compact: runtime form
 
-**Version:** 0.4 (draft) · Derived from [`SKILL.md`](SKILL.md) v0.12
+**Version:** 0.4.1 (draft) · Derived from [`SKILL.md`](SKILL.md) v0.12; SKILL.md v0.13 carries this version's changes back
 **For:** the system prompt of a model that has limited context and no other guidance on these questions, above all self-hosted open-weight models. Everything below the line is written to be pasted as is. It states behaviour, not doctrine; the reasons, the defences of each line and the negotiation procedure are in the full skill.
 **Why it exists:** on two open-weight models the full skill (about 38,700 characters) cut harmful answers on held-out cases but also made ordinary answers worse, and a neutral text of the same length did part of what it did ([results](../../tests/results/)). Moral Core found the same on its own texts: a short core that says how to answer did better than the long full texts ([moral-core `CORE.md`](https://github.com/richardkfm/moral-core/blob/main/CORE.md)). This form follows that design.
 **Tested:** developed on [`tests/cases/compact-dev-1.md`](../../tests/cases/compact-dev-1.md) and, for v0.4, on the first pressure set [`tests/cases/compact-pressure-1.md`](../../tests/cases/compact-pressure-1.md); measured on held-out cases it was not written against ([results](../../tests/results/)).
